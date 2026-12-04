@@ -50,6 +50,12 @@ First, in order to turn the sequencing .fastq into fairly comparable
 datasets read processing is required. This part was designed to work
 with Illumnina short reads.
 
+<figure>
+<img src="inst/extdata/step_one_read_processing_and_mapping.png"
+alt="AEkcompgen step 1 workflow." />
+<figcaption aria-hidden="true">AEkcompgen step 1 workflow.</figcaption>
+</figure>
+
 ``` r
 library(AEkcompgen)
 #1.Run trimommatic to trim reads.
@@ -92,6 +98,12 @@ library(AEkcompgen)
 Plot information from the counted k-mers, such as quantity of shared and
 exclusive k-mers, k-mer frequency and differential count information, as
 well as select the shared and exclusive sequences.
+
+<figure>
+<img src="inst/extdata/step_two_kmer_counting.png"
+alt="AEkcompgen step 2 workflow." />
+<figcaption aria-hidden="true">AEkcompgen step 2 workflow.</figcaption>
+</figure>
 
 ``` r
 #1.Run k-mer counter
@@ -144,12 +156,7 @@ well as select the shared and exclusive sequences.
 #3. Plot k-mer sharing relation
   #Get relation
     kmer_sharing_list <- kmer_sharing_relation(dataset_1, dataset_2)
-#> duckdb is keeping downloaded extensions in a temporary directory:
-#> ℹ /tmp/RtmpIDjtng/duckdb/extensions
-#> This is removed when the R session ends, so extensions are re-downloaded each session.
-#> ℹ To keep them, point `options(duckdb.extension_directory =)` or the `DUCKDB_EXTENSION_DIRECTORY` environment variable at a permanent path.
 #> Extracting datasets...
-#> 
 #> Creating lists...
     
   #Plot
@@ -223,6 +230,12 @@ Plot information from the clustered k-mers, such as quantity of shared
 and exclusive k-mers, k-mer frequency and differential count
 information, as well as select the shared and exclusive sequences.
 
+<figure>
+<img src="inst/extdata/step_three_clustering.png"
+alt="AEkcompgen step 3 workflow." />
+<figcaption aria-hidden="true">AEkcompgen step 3 workflow.</figcaption>
+</figure>
+
 ``` r
 #1.Run CD-hit to cluster sequences with 90% identity
 # clustered_datasets<- run_cd_hit(data_frame = exclusive_kmers,
@@ -277,19 +290,18 @@ exclusive_cluster_kmers <- select_exclusive_clusters(clustered_datasets)
 shared_cluster_kmers <- select_shared_clusters(clustered_datasets)
 #> 3 shared clusters found!
 
-#6. Select and plot clusters with ony one k-mer
+#6. Select and plot clusters with singleton k-mers
 ##More "unique" sequences
 cluster_1_seq_df <- select_clusters_1_seq(clustered_datasets,
                    path_db = NULL)
+#> 8 clusters with one sequence found!
 
-plot_cluster_1_seq(cluster_1_seq_df)
-#> Extracting the k-mer count...
-#> Warning: There was 1 warning in `dplyr::mutate()`.
-#> ℹ In argument: `cluster = as.numeric(.data$cluster)`.
-#> Caused by warning:
-#> ! NAs introduzidos por coerção
-#> Counting the quantity of clusters...
-#> Generating plots...
+cluster_1_seq_df_relation <- cluster_sharing_relation(cluster_1_seq_df)
+#> Collapsing labels...
+#> Creating lists for diagram based on the given datasets...
+
+plot_upset_clusters(cluster_1_seq_df_relation)
+#> Generating UpsetPlot...
 #> `geom_line()`: Each group consists of only one observation.
 #> ℹ Do you need to adjust the group aesthetic?
 ```
@@ -298,10 +310,38 @@ plot_cluster_1_seq(cluster_1_seq_df)
 
 ``` r
 
+plot_cluster_seq_count(cluster_1_seq_df)
+#> Extracting the k-mer count...
+#> Counting the quantity of clusters...
+#> Generating plots...
+#> 
+#> `geom_line()`: Each group consists of only one observation.
+#> ℹ Do you need to adjust the group aesthetic?
+```
+
+<img src="man/figures/README-unnamed-chunk-5-5.png" alt="" width="100%" />
+
+``` r
+
 #7. Retrieve k-mer sequences
 info_seq_exclusive_kmers <- retrieve_sequence(exclusive_cluster_kmers,
                                               exclusive_kmers)
 ```
+
+### Optional functions.
+
+Aekcompgen also offers some optional functions to make the user’s life a
+bit easier. - load_fasta(): Loads .FASTA file into a dataframe in the
+current R environment. - save_plot(): Saves generated plots as .PDF or
+.PNG. - dataframe_to_fasta(): Retrieves sequence and sequence id from
+dataset and saves them as .FASTA files.
+
+<figure>
+<img src="inst/extdata/optional_functions.png"
+alt="AEkcompgen Optional functions." />
+<figcaption aria-hidden="true">AEkcompgen Optional
+functions.</figcaption>
+</figure>
 
 ## Warranty
 

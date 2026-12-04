@@ -54,6 +54,8 @@ library(AEkcompgen)
 
 First, in order to turn the sequencing .fastq into fairly comparable datasets read processing is required. This part was designed to work with Illumnina short reads.
 
+![AEkcompgen step 1 workflow.](inst/extdata/step_one_read_processing_and_mapping.png)
+
 ```{r}
 library(AEkcompgen)
 #1.Run trimommatic to trim reads.
@@ -96,6 +98,8 @@ library(AEkcompgen)
 ### (2) K-mer Counting: Count k-mers with jellyfish, and verify which sequences are shared of exclusive to each given dataset.
 
 Plot information from the counted k-mers, such as quantity of shared and exclusive k-mers, k-mer frequency and differential count information, as well as select the shared and exclusive sequences.
+
+![AEkcompgen step 2 workflow.](inst/extdata/step_two_kmer_counting.png)
 
 ```{r}
 #1.Run k-mer counter
@@ -166,6 +170,8 @@ Plot information from the counted k-mers, such as quantity of shared and exclusi
 
 Plot information from the clustered k-mers, such as quantity of shared and exclusive k-mers, k-mer frequency and differential count information, as well as select the shared and exclusive sequences.
 
+![AEkcompgen step 3 workflow.](inst/extdata/step_three_clustering.png)
+
 ```{r}
 #1.Run CD-hit to cluster sequences with 90% identity
 # clustered_datasets<- run_cd_hit(data_frame = exclusive_kmers,
@@ -191,18 +197,28 @@ cluster_sharing_list <- cluster_sharing_relation(clustered_datasets)
 exclusive_cluster_kmers <- select_exclusive_clusters(clustered_datasets)
 shared_cluster_kmers <- select_shared_clusters(clustered_datasets)
 
-#6. Select and plot clusters with ony one k-mer
+#6. Select and plot clusters with singleton k-mers
 ##More "unique" sequences
 cluster_1_seq_df <- select_clusters_1_seq(clustered_datasets,
                    path_db = NULL)
 
-plot_cluster_1_seq(cluster_1_seq_df)
+cluster_1_seq_df_relation <- cluster_sharing_relation(cluster_1_seq_df)
+
+plot_upset_clusters(cluster_1_seq_df_relation)
+
+plot_cluster_seq_count(cluster_1_seq_df)
 
 #7. Retrieve k-mer sequences
 info_seq_exclusive_kmers <- retrieve_sequence(exclusive_cluster_kmers,
                                               exclusive_kmers)
 
 ```
+
+### Optional functions.
+
+Aekcompgen also offers some optional functions to make the user's life a bit easier. - load_fasta(): Loads .FASTA file into a dataframe in the current R environment. - save_plot(): Saves generated plots as .PDF or .PNG. - dataframe_to_fasta(): Retrieves sequence and sequence id from dataset and saves them as .FASTA files.
+
+![AEkcompgen Optional functions.](inst/extdata/optional_functions.png)
 
 ## Warranty
 

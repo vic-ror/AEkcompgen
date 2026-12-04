@@ -38,6 +38,7 @@ plot_upset_clusters <- function(cluster_sharing_relation,
   upset_list <- UpSetR::fromList(cluster_sharing_relation)
 
 
+
   #Extract collors from color pallete
   palette_colors <- RColorBrewer::brewer.pal(9, color_pallete)
   dark_color <- palette_colors[8]

@@ -31,6 +31,8 @@ plot_upset_kmers <- function(kmer_sharing_relation,
   #Count dataset quantity
   num_datasets <- length(kmer_sharing_relation)
 
+  #Turn list into the upset plot format
+  upset_list <- UpSetR::fromList(kmer_sharing_relation)
 
   #Check if dataset_label (if given) has the same number of datasets as the datasets in dataset
   if(!is.null(dataset_label)){
@@ -41,8 +43,6 @@ plot_upset_kmers <- function(kmer_sharing_relation,
     names(upset_list) <- dataset_label
   }
 
-  #Turn list into the upset plot format
-  upset_list <- UpSetR::fromList(kmer_sharing_relation)
 
   #Extract collors from color pallete
   palette_colors <- RColorBrewer::brewer.pal(9, color_pallete)
