@@ -300,21 +300,24 @@ cluster_1_seq_df_relation <- cluster_sharing_relation(cluster_1_seq_df)
 #> Collapsing labels...
 #> Creating lists for diagram based on the given datasets...
 
-plot_upset_clusters(cluster_1_seq_df_relation)
+upset_1_seq_clusters <- plot_upset_clusters(cluster_1_seq_df_relation)
 #> Generating UpsetPlot...
 #> `geom_line()`: Each group consists of only one observation.
 #> ℹ Do you need to adjust the group aesthetic?
+
+upset_1_seq_clusters
 ```
 
 <img src="man/figures/README-unnamed-chunk-5-4.png" alt="" width="100%" />
 
 ``` r
 
-plot_cluster_seq_count(cluster_1_seq_df)
+seq_count_plot <- plot_cluster_seq_count(cluster_1_seq_df)
 #> Extracting the k-mer count...
 #> Counting the quantity of clusters...
 #> Generating plots...
-#> 
+
+seq_count_plot
 #> `geom_line()`: Each group consists of only one observation.
 #> ℹ Do you need to adjust the group aesthetic?
 ```

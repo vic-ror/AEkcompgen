@@ -204,9 +204,13 @@ cluster_1_seq_df <- select_clusters_1_seq(clustered_datasets,
 
 cluster_1_seq_df_relation <- cluster_sharing_relation(cluster_1_seq_df)
 
-plot_upset_clusters(cluster_1_seq_df_relation)
+upset_1_seq_clusters <- plot_upset_clusters(cluster_1_seq_df_relation)
 
-plot_cluster_seq_count(cluster_1_seq_df)
+upset_1_seq_clusters
+
+seq_count_plot <- plot_cluster_seq_count(cluster_1_seq_df)
+
+seq_count_plot
 
 #7. Retrieve k-mer sequences
 info_seq_exclusive_kmers <- retrieve_sequence(exclusive_cluster_kmers,
